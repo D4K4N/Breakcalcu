@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Calculator with Change Breakdown</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">CALCULATOR</h1>
+                <p class="app-subtitle">Change Breakdown</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Calculator Display -->
+            <section class="display-section">
+                <div class="display-card">
+                    <div class="expression-display" id="expressionDisplay">0</div>
+                    <div class="result-display" id="resultDisplay" title="Tap to view breakdown">0</div>
+                </div>
+            </section>
+
+            <!-- Calculator Buttons -->
+            <section class="calculator-section">
+                <div class="calculator-grid">
+                    <!-- Row 1 -->
+                    <button class="calc-btn function-btn" data-action="clear">AC</button>
+                    <button class="calc-btn function-btn" data-action="backspace">⌫</button>
+                    <button class="calc-btn function-btn" data-action="percent">%</button>
+                    <button class="calc-btn operator-btn" data-operator="/">÷</button>
+
+                    <!-- Row 2 -->
+                    <button class="calc-btn number-btn" data-number="7">7</button>
+                    <button class="calc-btn number-btn" data-number="8">8</button>
+                    <button class="calc-btn number-btn" data-number="9">9</button>
+                    <button class="calc-btn operator-btn" data-operator="×">×</button>
+
+                    <!-- Row 3 -->
+                    <button class="calc-btn number-btn" data-number="4">4</button>
+                    <button class="calc-btn number-btn" data-number="5">5</button>
+                    <button class="calc-btn number-btn" data-number="6">6</button>
+                    <button class="calc-btn operator-btn" data-operator="-">−</button>
+
+                    <!-- Row 4 -->
+                    <button class="calc-btn number-btn" data-number="1">1</button>
+                    <button class="calc-btn number-btn" data-number="2">2</button>
+                    <button class="calc-btn number-btn" data-number="3">3</button>
+                    <button class="calc-btn operator-btn" data-operator="+">+</button>
+
+                    <!-- Row 5 -->
+                    <button class="calc-btn number-btn zero-btn" data-number="0">0</button>
+                    <button class="calc-btn number-btn" data-number=".">.</button>
+                    <button class="calc-btn equals-btn" data-action="equals">=</button>
+                </div>
+            </section>
+
+            <!-- View Breakdown Button -->
+            <button class="view-breakdown-btn" id="viewBreakdownBtn">
+                <svg class="breakdown-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+                <span class="breakdown-btn-text">View Breakdown</span>
+            </button>
+
+            <!-- History Section -->
+            <section class="history-section" id="historySection">
+                <div class="history-header">
+                    <h3 class="history-title">HISTORY</h3>
+                    <button class="clear-history-btn" id="clearHistoryBtn">Clear</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <p>No calculations yet</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Breakdown Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2 class="modal-title">CHANGE BREAKDOWN</h2>
+                    <button class="modal-close" id="modalClose">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="modal-content">
+                    <!-- Coin Preference Selector -->
+                    <div class="coin-preference">
+                        <div class="preference-label">BREAK USING</div>
+                        <div class="preference-buttons">
+                            <button class="preference-btn active" data-preference="optimal">
+                                <span class="pref-text">OPTIMAL</span>
+                            </button>
+                            <button class="preference-btn" data-preference="5">
+                                <span class="pref-text">₱5</span>
+                            </button>
+                            <button class="preference-btn" data-preference="10">
+                                <span class="pref-text">₱10</span>
+                            </button>
+                            <button class="preference-btn" data-preference="20">
+                                <span class="pref-text">₱20</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="breakdown-list" id="breakdownList">
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <p>Calculate to see breakdown</p>
+                        </div>
+                    </div>
+                    <div class="breakdown-summary" id="breakdownSummary"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Philippine Currency (₱) • Tap result to view breakdown</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </span>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

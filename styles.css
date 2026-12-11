@@ -26,6 +26,7 @@ body {
     color: var(--text);
     overflow: hidden;
     height: 100vh;
+    height: 100dvh;
     touch-action: manipulation;
     position: relative;
 }
@@ -64,6 +65,7 @@ body::after {
     max-width: 480px;
     margin: 0 auto;
     height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -73,7 +75,7 @@ body::after {
 
 /* ===== HEADER ===== */
 .app-header {
-    padding: 20px 20px 16px;
+    padding: 16px 20px 12px;
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
 }
@@ -100,7 +102,8 @@ body::after {
 /* ===== MAIN CONTENT ===== */
 .main-content {
     flex: 1;
-    padding: 16px;
+    min-height: 0;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -116,8 +119,8 @@ body::after {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 20px;
-    min-height: 100px;
+    padding: 18px 20px;
+    min-height: 92px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -143,11 +146,13 @@ body::after {
     letter-spacing: -1.5px;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    cursor: pointer;
 }
 
 /* ===== CALCULATOR ===== */
 .calculator-section {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     margin-bottom: 12px;
@@ -158,6 +163,7 @@ body::after {
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     flex: 1;
+    min-height: 0;
 }
 
 .calc-btn {
@@ -237,7 +243,7 @@ body::after {
 .equals-btn {
     background: var(--text);
     color: var(--bg);
-    grid-column: span 2;
+    grid-column: span 1;
     font-size: 26px;
     font-weight: 500;
 }
@@ -253,7 +259,7 @@ body::after {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 14px;
+    padding: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -279,6 +285,7 @@ body::after {
     width: 18px;
     height: 18px;
     opacity: 0.8;
+    color: var(--text);
 }
 
 .breakdown-btn-text {
@@ -294,7 +301,7 @@ body::after {
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
-    max-height: 150px;
+    max-height: 140px;
     display: flex;
     flex-direction: column;
 }
@@ -303,7 +310,7 @@ body::after {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
 }
@@ -378,7 +385,7 @@ body::after {
 
 .empty-state {
     text-align: center;
-    padding: 20px;
+    padding: 16px;
 }
 
 .empty-state p {
@@ -736,8 +743,9 @@ body::after {
     color: var(--bg);
     padding: 12px 20px;
     border-radius: 50px;
-    z-index: 1000;
+    z-index: 1001;
     opacity: 0;
+    pointer-events: none;
     transition: all 0.3s ease;
     max-width: 90%;
 }
